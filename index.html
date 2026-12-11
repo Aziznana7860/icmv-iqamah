@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>ICMV Iqamah</title>
+<meta name="claude:search" content="Prayer and iqama times for the Islamic Center of Mill Valley. Shows today's prayer start and iqama times, the next iqama with a countdown ring, a month table where changed iqama times are marked in gold, and a setting for Asr start time. Dark green and gold mobile prayer-times page, like a masjid timetable app.">
+<meta name="theme-color" content="#0b1713">
+<meta name="description" content="Prayer and iqama times for the Islamic Center of Mill Valley">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ICMV Iqamah">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="dates">
+      <div class="greg" id="greg"></div>
+      <div class="hijri" id="hijri"></div>
+    </div>
+    <div class="logo" aria-label="Iqama">إقامة</div>
+  </header>
+
+  <!-- TODAY -->
+  <section class="view" id="v-today">
+    <div class="daynav">
+      <button class="nav-btn" id="prevDay" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="daylabel" id="dayLabel">Today</div>
+      <button class="nav-btn" id="nextDay" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="hero" id="hero">
+      <div class="pattern"></div>
+      <svg class="tam" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90 L0 70 C30 66 52 58 78 60 C104 62 120 48 146 40 C166 34 176 22 194 18 C206 15 214 24 226 22 C240 20 252 30 270 38 C292 48 318 46 342 56 C362 64 382 62 400 66 L400 90 Z"/>
+        <g class="trees"><path d="M14 90l6-22 6 22z"/><path d="M28 90l5-17 5 17z"/><path d="M362 90l6-24 6 24z"/><path d="M378 90l5-18 5 18z"/><path d="M350 90l4-13 4 13z"/></g>
+      </svg>
+      <div class="hero-top">
+        <span class="chip" id="heroChip">MILL VALLEY</span>
+        <span class="hero-right" id="heroRight"></span>
+      </div>
+      <div class="hero-main">
+        <div class="hero-text">
+          <div class="hero-kicker" id="heroKicker">Next iqama</div>
+          <div class="hero-name" id="heroName">Isha</div>
+          <div class="hero-ar" id="heroAr">العشاء</div>
+          <div class="hero-sub" id="heroSub"></div>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="50"/></svg>
+          <div class="ring-time"><div id="ringTime">6:45</div><div class="ring-cd" id="ringCd"></div></div>
+        </div>
+      </div>
+      <div class="hero-foot" id="heroFoot"></div>
+    </div>
+
+    <div class="notice" id="notice" hidden></div>
+
+    <div class="card list" id="list"></div>
+    <div class="foot-note" id="footNote"></div>
+  </section>
+
+  <!-- MONTH -->
+  <section class="view" id="v-month" hidden>
+    <div class="daynav">
+      <button class="nav-btn" id="prevMonth" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="daylabel" id="monthLabel"></div>
+      <button class="nav-btn" id="nextMonth" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="legend"><span class="lg-chg">6:20</span> iqama (gold = changes that day) · <span style="color:var(--dim)">small = begins</span><span class="lg-r">R</span> Ramadan</div>
+    <div class="zoomhint">Pinch the table to zoom · double-tap to reset</div>
+    <div class="card table-card" id="tableWrap"><table class="mt" id="monthTable"></table></div>
+    <div class="foot-note">Like the masjid timetable: Dhuhr begins 10 min after zawāl (midday), Maghrib 5 min after sunset. Fajr/Isha at 15°, Imsaak at 18°. Asr start follows your setting.</div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings" hidden>
+    <h2 class="sec">Prayer times</h2>
+    <div class="card set">
+      <div class="row"><div class="row-t"><div class="row-h">Asr start time</div><div class="row-s">Iqama times don’t change — only when Asr begins</div></div></div>
+      <div class="row sub chips" id="sAsr"><button class="chipb" data-a="hanafi">Ḥanafī (later)</button><button class="chipb" data-a="shafi">Standard · Shāfiʿī, Mālikī, Ḥanbalī</button></div>
+    </div>
+
+    <h2 class="sec">Timetable</h2>
+    <div class="card set">
+      <div class="row">
+        <div class="row-t"><div class="row-h" id="srcName">Built-in 2027</div><div class="row-s" id="srcInfo"></div></div>
+      </div>
+    </div>
+
+    <h2 class="sec">Masjid</h2>
+    <div class="card set">
+      <div class="row"><div class="row-t"><div class="row-h">Islamic Center of Mill Valley</div><div class="row-s">62 Shell Rd, Mill Valley, CA 94941 · (415) 383-0617</div></div></div>
+      <a class="row link" id="webRow" href="https://www.mvmasjid.com/" target="_blank" rel="noopener"><div class="row-t"><div class="row-h">mvmasjid.com</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="foot-note">ICMV Iqamah · Islamic Center of Mill Valley<br>Start times are calculated until the masjid’s final 2027 times are loaded.</div>
+  </section>
+
+  <nav class="tabbar">
+    <button class="tab on" data-v="today"><svg viewBox="0 0 24 24"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M17 7l1.4-1.4"/><path d="M7 15a5 5 0 0 1 10 0"/><path d="M3 19h18"/></svg><span>Today</span></button>
+    <button class="tab" data-v="month"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Month</span></button>
+    <button class="tab" data-v="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Settings</span></button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
